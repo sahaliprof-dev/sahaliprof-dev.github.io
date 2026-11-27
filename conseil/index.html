@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier Calibre Conseil Mayotte</title>
+<meta name="description" content="Cabinet de conseil réservé aux TPE et PME de Mayotte : aides et financements, marchés publics, gestion. Prix fixes, accompagnement par WhatsApp.">
+<link rel="canonical" href="https://sahaliprof-dev.github.io/conseil/">
+<meta property="og:title" content="Atelier Calibre Conseil – TPE et PME de Mayotte">
+<meta property="og:description" content="Aides et financements, marchés publics, gestion : accompagnement à prix fixe, sur WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux, sûr de lui, concret — un partenaire de confiance pour les patrons mahorais
+   IDEA: le lagon de Mayotte vu depuis la côte, avec une pirogue qui avance : l'entreprise qui avance accompagnée
+   PICTURE: scène SVG en couches : ciel, mont Choungui, lagon, récif, baobab, pirogue à balancier
+   COLOUR and TYPE: lagon profond #0f4c5c dominant, sable #f6efe2 en appui, ylang #e3a33b en accent ; Lexend + Source Sans 3
+   LAYOUT: bandeau lagon plein écran, puis bandes alternées sable/blanc, offres en grille, contact en colonne calme */
+:root{color-scheme:light dark;
+--lagon:#0f4c5c;--lagon2:#16697a;--ylang:#e3a33b;--corail:#e4572e;
+--bg:light-dark(#ffffff,#0c1a1f);--sand:light-dark(#f6efe2,#12252b);--card:light-dark(#ffffff,#16303a);
+--ink:light-dark(#1b2a30,#e9f1f2);--soft:light-dark(#51636a,#a9bcc1);--line:light-dark(#dfe6e8,#28434c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);margin-bottom:14px}
+h3{font-size:20px}
+p{margin:0 0 12px}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,18px)}
+.sand{background:var(--sand)}
+.lead{font-size:19px;color:var(--soft);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn-main{background:var(--ylang);color:#1b1407}
+.btn-main:hover{background:#f0b24d}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,nav a:focus-visible{outline:3px solid var(--ylang);outline-offset:3px}
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--lagon);color:#fff;padding:10px max(5vw,18px)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-family:Lexend,system-ui,sans-serif;font-weight:700;letter-spacing:.5px;text-decoration:none;font-size:18px}
+.logo span{color:var(--ylang)}
+.links{display:flex;gap:4px 18px;flex-wrap:wrap;font-size:15px}
+.links a{text-decoration:none;opacity:.9;padding:8px 0}
+.links a:hover{opacity:1;text-decoration:underline}
+/* hero */
+.hero{background:var(--lagon);color:#fff;padding:clamp(36px,5vw,72px) max(5vw,18px) 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;padding-bottom:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(34px,5vw,54px);margin:14px 0 18px}
+.hero .lead{color:#d6e9ec}
+.pill{display:inline-block;background:rgba(227,163,59,.18);color:#ffd791;border:1px solid rgba(227,163,59,.45);padding:6px 14px;border-radius:999px;font-size:15px;font-weight:600}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 18px}
+.facts{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:15px;color:#bfe0e5}
+.facts b{color:#fff}
+.scene{width:100%;height:auto;display:block;border-radius:26px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
+@media(prefers-reduced-motion:no-preference){.pirogue{animation:sail 9s ease-in-out infinite alternate}}
+@keyframes sail{from{transform:translateX(0)}to{transform:translateX(46px)}}
+/* grids */
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.card p{color:var(--soft);margin:8px 0 0}
+.ico{width:46px;height:46px;border-radius:12px;background:var(--lagon);display:grid;place-items:center;margin-bottom:14px}
+.quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:24px}
+.quotes div{background:var(--card);border-left:5px solid var(--ylang);border-radius:0 14px 14px 0;padding:14px 18px;font-style:italic}
+/* offers */
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px;align-items:stretch}
+.offer{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column}
+.offer.star{background:var(--lagon);color:#fff;border-color:var(--lagon);box-shadow:0 18px 40px -18px rgba(15,76,92,.7)}
+.offer.star .muted,.offer.star li{color:#d6e9ec}
+.tagstar{align-self:flex-start;background:var(--ylang);color:#1b1407;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.price{font-family:Lexend,system-ui,sans-serif;font-size:32px;font-weight:700;margin:12px 0 2px;white-space:nowrap}
+.price small{font-size:15px;font-weight:500}
+.muted{color:var(--soft);font-size:15px}
+.offer ul{padding-left:18px;margin:14px 0 18px;flex:1}
+.offer li{margin:6px 0;color:var(--soft)}
+.offer .btn{justify-content:center;width:100%}
+.offer:not(.star) .btn{background:var(--sand);color:var(--ink)}
+.note{font-size:15px;color:var(--soft);margin-top:18px}
+.options{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.options span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
+.launch{margin-top:22px;background:light-dark(#fdf4e3,#2a2414);border:1px solid var(--ylang);border-radius:16px;padding:16px 20px}
+/* aides */
+.aides{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:26px}
+.aide{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.aide b{font-family:Lexend,system-ui,sans-serif;color:light-dark(var(--lagon),#7cc6d3);display:block;margin-bottom:4px}
+.aide span{color:var(--soft);font-size:16px}
+/* steps */
+.steps{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:14px;counter-reset:s;max-width:820px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--lagon);color:#fff;font:700 19px Lexend,system-ui,sans-serif;display:grid;place-items:center}
+.steps b{display:block;font-family:Lexend,system-ui,sans-serif;font-weight:500}
+.steps span{color:var(--soft)}
+/* engagements */
+.checks{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.checks li{padding-left:34px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--ylang) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231b1407' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.disclaim{font-size:15px;color:var(--soft);margin-top:22px;max-width:78ch}
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:10px 0;max-width:860px}
+summary{cursor:pointer;padding:16px 20px;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px;min-height:44px}
+summary::after{content:"+";font:700 22px Lexend,system-ui,sans-serif;color:var(--ylang)}
+details[open] summary::after{content:"–"}
+details p{padding:0 20px 16px;color:var(--soft);margin:0}
+/* contact */
+.contact{background:var(--lagon);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px)}
+.contact .lead{color:#d6e9ec}
+.wa{font-family:Lexend,system-ui,sans-serif;font-size:clamp(24px,3vw,32px);font-weight:700;margin:18px 0 4px;white-space:nowrap}
+form{background:var(--card);color:var(--ink);border-radius:20px;padding:24px;display:grid;gap:14px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,select,textarea{font:16px "Source Sans 3",sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.err{color:var(--corail);font-size:15px;min-height:1em}
+.fallback{font-size:15px;color:var(--soft);display:none}
+.fallback.show{display:block}
+.fallback a{color:light-dark(var(--lagon),#7cc6d3);font-weight:700;word-break:break-all}
+/* footer */
+footer{background:#0a333e;color:#b9d3d8;padding:36px max(5vw,18px);font-size:15px}
+footer .wrap{display:grid;gap:16px}
+footer details{background:transparent;border-color:#24505b;max-width:none}
+footer summary{color:#fff}
+footer details p{color:#b9d3d8}
+@media(max-width:960px){.offers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.hero .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media(max-width:600px){.offers,.grid2{grid-template-columns:minmax(0,1fr)}body{font-size:16px}.lead{font-size:17px}.btn{width:100%;justify-content:center}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+<a class="logo" href="#accueil">ATELIER <span>CALIBRE</span> CONSEIL</a>
+<div class="links"><a href="#services">Services</a><a href="#offres">Offres et prix</a><a href="#aides">Aides</a><a href="#methode">Méthode</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+</div></nav>
+
+<header class="hero" id="accueil"><div class="wrap">
+<div>
+<span class="pill">Réservé aux TPE et PME de Mayotte</span>
+<h1>Financez, développez et pilotez votre entreprise mahoraise</h1>
+<p class="lead">Aides publiques, prêts, marchés de la reconstruction, trésorerie : nous montons vos dossiers et vous accompagnons, à prix fixe, directement sur WhatsApp.</p>
+<div class="cta">
+<a class="btn btn-main" href="https://wa.me/33698711848?text=Bonjour%2C%20je%20souhaite%20un%20premier%20%C3%A9change%20avec%20Atelier%20Calibre%20Conseil." target="_blank" rel="noopener">Écrire sur WhatsApp</a>
+<a class="btn btn-ghost" href="#offres">Voir les offres</a>
+</div>
+<div class="facts"><span><b>Premier échange</b> gratuit</span><span><b>Prix fixes</b> annoncés</span><span><b>100 %</b> à distance, depuis votre téléphone</span></div>
+</div>
+<svg class="scene" viewBox="0 0 640 430" role="img" aria-label="Le lagon de Mayotte, un baobab sur la côte et une pirogue à balancier qui avance">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d6b7c"/><stop offset="1" stop-color="#f2b766"/></linearGradient>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fb3b0"/><stop offset=".55" stop-color="#178a95"/><stop offset="1" stop-color="#0f4c5c"/></linearGradient>
+<linearGradient id="mont" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d6a5a"/><stop offset="1" stop-color="#1d4d45"/></linearGradient>
+<linearGradient id="sandg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dcae"/><stop offset="1" stop-color="#d9b47a"/></linearGradient>
+<radialGradient id="sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffe2a3"/><stop offset=".6" stop-color="#f6b54f"/><stop offset="1" stop-color="#f6b54f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="430" rx="26" fill="url(#sky)"/>
+<circle cx="470" cy="150" r="70" fill="url(#sun)"/>
+<path d="M0 230 L70 205 L120 214 L190 150 L215 128 L232 150 L290 196 L360 188 L430 212 L520 200 L640 222 L640 260 L0 260Z" fill="url(#mont)"/>
+<path d="M190 150 L215 128 L232 150 L222 160 Z" fill="#3f8a70" opacity=".7"/>
+<path d="M0 248 L640 248 L640 430 L0 430Z" fill="url(#sea)"/>
+<path d="M0 300 C120 290 230 312 340 300 C450 288 540 306 640 296" stroke="#bff3ee" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M30 340 C150 330 260 352 390 338 C500 326 580 344 640 336" stroke="#bff3ee" stroke-width="2" fill="none" opacity=".35"/>
+<rect x="0" y="252" width="640" height="10" fill="#e6fffb" opacity=".18"/>
+<g class="pirogue">
+<path d="M248 318 Q300 334 352 318 L344 330 Q300 342 256 330Z" fill="#7a3e1d"/>
+<path d="M256 318 Q300 328 344 318" stroke="#c96a33" stroke-width="3" fill="none"/>
+<line x1="270" y1="324" x2="270" y2="348" stroke="#5b2f16" stroke-width="3"/><line x1="330" y1="324" x2="330" y2="348" stroke="#5b2f16" stroke-width="3"/>
+<path d="M258 350 Q300 356 342 350" stroke="#5b2f16" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M302 316 L302 236" stroke="#5b2f16" stroke-width="3"/>
+<path d="M304 240 L350 306 L304 306Z" fill="#fff6e4"/><path d="M304 240 L350 306 L330 306Z" fill="#e3a33b"/>
+<circle cx="285" cy="306" r="6" fill="#3a2414"/><path d="M279 318 Q285 304 291 318Z" fill="#e4572e"/>
+</g>
+<path d="M0 372 C80 356 150 364 230 382 L230 430 L0 430Z" fill="url(#sandg)"/>
+<path d="M0 380 C70 368 140 372 210 388" stroke="#fff3d6" stroke-width="3" fill="none" opacity=".7"/>
+<g>
+<path d="M88 386 C92 330 86 300 80 268 L112 268 C106 300 102 330 108 386Z" fill="#8a6247"/>
+<path d="M96 386 C99 336 95 304 91 268 L100 268 C99 304 102 336 104 386Z" fill="#a77c5d"/>
+<path d="M82 272 C60 258 44 244 34 226 M88 268 C80 240 76 222 78 202 M98 268 C100 236 108 214 124 198 M106 270 C130 256 150 248 168 230" stroke="#6f4d37" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="#2e7a4d"><ellipse cx="34" cy="220" rx="26" ry="14"/><ellipse cx="78" cy="196" rx="28" ry="15"/><ellipse cx="126" cy="192" rx="30" ry="15"/><ellipse cx="170" cy="224" rx="26" ry="13"/></g>
+<g fill="#4c9a63"><ellipse cx="40" cy="214" rx="14" ry="7"/><ellipse cx="84" cy="190" rx="15" ry="7"/><ellipse cx="132" cy="186" rx="16" ry="7"/><ellipse cx="176" cy="219" rx="13" ry="6"/></g>
+</g>
+</svg>
+</div></header>
+
+<section class="band sand" id="services"><div class="wrap">
+<h2>Vous vous reconnaissez ?</h2>
+<p class="lead">Depuis le cyclone Chido, Mayotte se reconstruit. La loi de refondation du 11 août 2025 a créé une zone franche globale de cinq ans, et de nombreuses aides sont ouvertes aux TPE et PME. Encore faut-il les connaître, et avoir le temps de monter les dossiers.</p>
+<div class="quotes">
+<div>« Je sais qu'il existe des aides, mais je ne sais pas lesquelles. »</div>
+<div>« La banque refuse de me prêter. »</div>
+<div>« Je vois des appels d'offres, mais je ne sais pas y répondre. »</div>
+<div>« Je travaille beaucoup, mais à la fin du mois il ne reste rien. »</div>
+</div>
+<div class="grid3">
+<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3a33b" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M17 7.5c0-1.9-2.2-3-5-3s-5 1.1-5 3 2 2.7 5 3.3 5 1.4 5 3.4-2.2 3.3-5 3.3-5-1.3-5-3.3"/></svg></div><h3>Financer</h3><p>Nous trouvons les aides, subventions, prêts et exonérations auxquels vous avez droit, puis nous montons le dossier de A à Z.</p></div>
+<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3a33b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-6 4 4 6-7M14 8h6v6"/></svg></div><h3>Développer</h3><p>Nous répondons avec vous aux marchés publics et privés, et rendons votre entreprise visible sur Google, Facebook et WhatsApp.</p></div>
+<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e3a33b" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 15v-3M12 15V9M16 15v-5"/></svg></div><h3>Piloter</h3><p>Trésorerie, prix, devis, factures, tableau de bord : vous savez enfin où va votre argent, chaque mois.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="offres"><div class="wrap">
+<h2>Nos offres, à prix fixe</h2>
+<p class="lead">Pas de devis à rallonge : le prix annoncé est le prix final. Choisissez la formule qui correspond à votre besoin.</p>
+<div class="offers">
+<div class="offer"><h3>Bilan Express</h3><p class="muted">Pour faire le point</p><div class="price">150 €</div><ul><li>1 h 30 d'échange en visio ou au téléphone</li><li>Analyse de votre situation</li><li>Liste des aides possibles</li><li>Rapport et 3 priorités sous 48 h</li></ul><a class="btn" href="#contact" data-offre="Bilan Express">Choisir</a></div>
+<div class="offer star"><span class="tagstar">Le plus demandé</span><h3>Pack Financement</h3><p class="muted">Pour financer un projet</p><div class="price">690 € <small>/ dossier</small></div><ul><li>Recherche complète des aides et prêts</li><li>Montage du dossier de A à Z</li><li>Plan de financement</li><li>Préparation du rendez-vous banque</li><li>Suivi jusqu'à la réponse</li></ul><a class="btn btn-main" href="#contact" data-offre="Pack Financement">Choisir</a></div>
+<div class="offer"><h3>Pack Marchés publics</h3><p class="muted">Pour gagner des marchés</p><div class="price">590 € <small>/ réponse</small></div><ul><li>Recherche des appels d'offres adaptés</li><li>Dossier administratif complet</li><li>Mémoire technique et prix</li><li>Réponse prête à déposer</li></ul><a class="btn" href="#contact" data-offre="Pack Marchés publics">Choisir</a></div>
+<div class="offer"><h3>Copilote mensuel</h3><p class="muted">Pour être accompagné</p><div class="price">290 € <small>/ mois</small></div><ul><li>2 rendez-vous par mois</li><li>Suivi de la trésorerie</li><li>Aide aux devis et factures</li><li>Réponses sur WhatsApp</li><li>Engagement 3 mois</li></ul><a class="btn" href="#contact" data-offre="Copilote mensuel">Choisir</a></div>
+</div>
+<p class="note">Prix nets, TVA non applicable (art. 293 B du CGI). Le Bilan Express est déduit si vous commandez un pack dans le mois.</p>
+<div class="options"><span>Pack Visibilité : 290 €</span><span>Business plan : 490 €</span><span>Dossier supplémentaire : -20 %</span></div>
+<div class="launch"><b>Offre de lancement :</b> le Bilan Express est offert aux 5 premières entreprises, en échange d'un témoignage.</div>
+</div></section>
+
+<section class="band sand" id="aides"><div class="wrap">
+<h2>Les aides que nous mobilisons</h2>
+<p class="lead">Quelques dispositifs existants à Mayotte. Les conditions et les dates limites changent : nous les vérifions pour chaque entreprise.</p>
+<div class="aides">
+<div class="aide"><b>Zone franche globale</b><span>Créée par la loi de refondation du 11 août 2025 : exonérations fiscales renforcées pendant cinq ans.</span></div>
+<div class="aide"><b>Aide à l'investissement du Département</b><span>Subvention pour les TPE et PME de 50 salariés au plus qui investissent pour se développer.</span></div>
+<div class="aide"><b>Fonds de garantie de Mayotte</b><span>Facilite l'accès au crédit bancaire, y compris pour aménager vos locaux.</span></div>
+<div class="aide"><b>Prêt d'honneur de la CCI</b><span>De 5 000 à 30 000 € pour créer, développer ou reprendre une entreprise.</span></div>
+<div class="aide"><b>CICE Mayotte</b><span>Crédit d'impôt de 9 % sur une partie de la masse salariale.</span></div>
+<div class="aide"><b>Reconstruction et fonds européens</b><span>Appels à projets ouverts aux TPE et PME, aides au redressement.</span></div>
+</div>
+</div></section>
+
+<section class="band" id="methode"><div class="wrap">
+<h2>Comment ça se passe</h2>
+<p class="lead">Tout se fait à distance, aux horaires de Mayotte. Vous n'avez besoin que de votre téléphone.</p>
+<ol class="steps">
+<li><div><b>Premier échange gratuit</b><span>15 minutes sur WhatsApp ou au téléphone pour comprendre votre besoin.</span></div></li>
+<li><div><b>Devis le jour même</b><span>Un prix clair, avec un lien de paiement sécurisé.</span></div></li>
+<li><div><b>Vos documents en photo</b><span>Vous les envoyez sur WhatsApp, à partir d'une liste simple.</span></div></li>
+<li><div><b>Nous faisons le travail</b><span>Recherche, analyse, rédaction. Vous êtes informé à chaque étape.</span></div></li>
+<li><div><b>Relecture ensemble</b><span>En visio ou au téléphone, vous validez ou demandez des corrections.</span></div></li>
+<li><div><b>Dossier prêt à déposer</b><span>Complet, soigné, et nous vous guidons pour le dépôt.</span></div></li>
+<li><div><b>Suivi gratuit</b><span>Jusqu'à la réponse de l'organisme, compléments compris.</span></div></li>
+</ol>
+</div></section>
+
+<section class="band sand"><div class="wrap">
+<h2>Nos engagements</h2>
+<ul class="checks">
+<li><b>Prix fixes et annoncés :</b> pas de surprise.</li>
+<li><b>Un seul interlocuteur</b> du début à la fin.</li>
+<li><b>La franchise :</b> si vos chances sont faibles, nous vous le disons dès le départ.</li>
+<li><b>Des explications simples,</b> sans jargon.</li>
+<li><b>Garantie dossier complet :</b> les compléments demandés sont fournis sans frais.</li>
+<li><b>Confidentialité :</b> vos informations restent entre nous.</li>
+</ul>
+<p class="disclaim">Nous nous engageons à tout mettre en œuvre (obligation de moyens). La décision d'accorder une aide, un prêt ou un marché appartient toujours à l'organisme, à la banque ou à l'acheteur : nous ne promettons jamais un financement obtenu.</p>
+</div></section>
+
+<section class="band" id="faq"><div class="wrap">
+<h2>Questions fréquentes</h2>
+<details><summary>Faut-il un ordinateur ?</summary><p>Non. Tout se fait depuis votre téléphone, par WhatsApp : messages, vocaux et photos de documents.</p></details>
+<details><summary>Vous n'êtes pas à Mayotte : est-ce un problème ?</summary><p>Non. L'accompagnement se fait entièrement à distance, aux horaires de Mayotte, et la plupart des dossiers se déposent aujourd'hui en ligne.</p></details>
+<details><summary>Êtes-vous sûr que j'obtiendrai l'aide ?</summary><p>Personne ne peut le garantir : la décision appartient à l'organisme. Votre dossier part complet et soigné, et nous vous disons franchement dès le Bilan Express si votre projet a de bonnes chances.</p></details>
+<details><summary>Combien de temps faut-il ?</summary><p>Votre dossier est prêt en 2 à 4 semaines après réception de vos documents. Chaque organisme a ensuite ses propres délais de réponse.</p></details>
+<details><summary>Comment se passe le paiement ?</summary><p>Bilan Express et Copilote : à la commande. Packs : 50 % à la commande, 50 % à la remise du dossier. Par virement ou carte bancaire via un lien sécurisé.</p></details>
+<details><summary>Puis-je arrêter le Copilote mensuel ?</summary><p>Oui, après les 3 premiers mois, en prévenant un mois à l'avance.</p></details>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+<div>
+<h2>Parlons de votre projet</h2>
+<p class="lead">Le premier échange est gratuit et sans engagement. Remplissez le formulaire : il prépare votre message WhatsApp, vous n'avez plus qu'à l'envoyer.</p>
+<div class="wa">06 98 71 18 48</div>
+<p style="color:#bfe0e5">WhatsApp · du lundi au vendredi, 8 h – 18 h, heure de Mayotte<br>E-mail : <a href="mailto:ateliercalibreconseil@gmail.com" style="color:#fff">ateliercalibreconseil@gmail.com</a></p>
+<p style="margin-top:18px"><a class="btn btn-main" href="https://wa.me/33698711848" target="_blank" rel="noopener">Ouvrir WhatsApp</a></p>
+</div>
+<form id="f" novalidate>
+<label>Votre nom<input id="nom" autocomplete="name" required></label>
+<label>Votre entreprise<input id="ent" autocomplete="organization" required></label>
+<label>Votre activité<select id="act"><option>BTP et rénovation</option><option>Commerce</option><option>Restauration</option><option>Transport</option><option>Services</option><option>Agriculture ou pêche</option><option>Création ou reprise d'entreprise</option><option>Autre</option></select></label>
+<label>L'offre qui vous intéresse<select id="off"><option>Je ne sais pas encore</option><option>Bilan Express</option><option>Pack Financement</option><option>Pack Marchés publics</option><option>Copilote mensuel</option><option>Pack Visibilité</option><option>Business plan</option></select></label>
+<label>Votre projet en quelques mots<textarea id="msg" placeholder="Exemple : je veux acheter un camion et je cherche une aide."></textarea></label>
+<div class="err" id="err" role="alert"></div>
+<button class="btn btn-main" type="submit">Préparer mon message WhatsApp</button>
+<p class="fallback" id="fb">Si WhatsApp ne s'est pas ouvert, touchez ce lien : <a id="fbl" href="#" target="_blank" rel="noopener"></a></p>
+</form>
+</div></section>
+
+<footer><div class="wrap">
+<div><b style="color:#fff">Atelier Calibre Conseil</b> · Le cabinet de conseil des TPE et PME de Mayotte · WhatsApp 06 98 71 18 48 · ateliercalibreconseil@gmail.com</div>
+<details><summary>Mentions légales</summary><p>Éditeur : Atelier Calibre, Abourare SAHALI, entrepreneur individuel, SIRET 132 761 131 00011, 2 rue Paul Painlevé, 01000 Bourg-en-Bresse. Directeur de la publication : Abourare SAHALI. Contact : WhatsApp 06 98 71 18 48, e-mail ateliercalibreconseil@gmail.com. TVA non applicable, art. 293 B du CGI. Hébergement : GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, https://github.com. Données personnelles : les informations saisies dans le formulaire ne sont pas enregistrées sur ce site ; elles servent uniquement à préparer votre message WhatsApp. Vous pouvez demander l'accès ou la suppression de vos données à tout moment par WhatsApp.</p></details>
+<div>© 2026 Atelier Calibre Conseil</div>
+</div></footer>
+
+<script>
+{
+const f=document.getElementById('f'),err=document.getElementById('err'),fb=document.getElementById('fb'),fbl=document.getElementById('fbl'),off=document.getElementById('off');
+document.querySelectorAll('[data-offre]').forEach(a=>a.addEventListener('click',()=>{off.value=a.dataset.offre}));
+f.addEventListener('submit',e=>{
+e.preventDefault();
+const v=id=>document.getElementById(id).value.trim();
+if(!v('nom')||!v('ent')){err.textContent='Merci d\'indiquer votre nom et le nom de votre entreprise.';return}
+err.textContent='';
+const t='Bonjour, je suis '+v('nom')+', de l\'entreprise '+v('ent')+' ('+v('act')+').\nOffre qui m\'intéresse : '+v('off')+'.'+(v('msg')?'\nMon projet : '+v('msg'):'')+'\nJe souhaite un premier échange gratuit avec Atelier Calibre Conseil.';
+const url='https://wa.me/33698711848?text='+encodeURIComponent(t);
+fbl.href=url;fbl.textContent='envoyer mon message sur WhatsApp';fb.classList.add('show');
+let w=null;try{w=window.open(url,'_blank','noopener')}catch(x){}
+});
+}
+</script>
+</body>
+</html>
