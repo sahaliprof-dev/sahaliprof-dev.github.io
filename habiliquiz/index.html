@@ -1044,5 +1044,15 @@ document.addEventListener("submit",e=>{
 home();
 }
 </script>
+<script id="fb-scroll">
+/* Après « Valider », amène la correction à l'écran, au-dessus des boutons collés en bas. */
+(function(){var app=document.getElementById("app");if(!app||!("MutationObserver" in window))return;var had=false;
+var calm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+new MutationObserver(function(){var fb=app.querySelector(".fb");var has=!!fb;
+if(has&&!had){requestAnimationFrame(function(){var r=fb.getBoundingClientRect(),ctl=app.querySelector(".ctl"),hb=ctl?ctl.getBoundingClientRect().height:0,
+head=document.querySelector(".hz"),ht=head?head.getBoundingClientRect().bottom:0,
+d=r.bottom+hb+12-innerHeight;if(r.top-d<ht+8)d=r.top-ht-8;if(d>4)scrollBy({top:d,behavior:calm?"auto":"smooth"})})}
+had=has}).observe(app,{childList:true,subtree:true})})();
+</script>
 </body>
 </html>
