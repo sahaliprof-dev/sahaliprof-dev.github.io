@@ -1,0 +1,5 @@
+# Une adresse par ligne. Après un espace et une barre |, un texte que la page doit contenir.
+https://sahaliprof-dev.github.io/ | Atelier Calibre
+https://sahaliprof-dev.github.io/mayotte/ | Atelier Calibre
+https://sahaliprof-dev.github.io/contrat/ | contrat
+https://www.maintenanceiq.fr/ | MaintenanceIQ

@@ -1,0 +1,28 @@
+name: Surveillance des sites
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"   # toutes les 15 minutes
+    - cron: "41 6 1 * *"           # le 1er du mois : contrôle des liens
+  push:
+    paths: [".github/surveillance/**", ".github/workflows/surveillance.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  actions: write
+concurrency: { group: surveillance }
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier les sites
+        run: python3 .github/surveillance/surveiller.py ${{ github.event.schedule != '7,22,37,52 * * * *' && 'liens' || '' }}
+      - name: Garder la surveillance active
+        # GitHub coupe les tâches planifiées après 60 jours sans activité ; la réactiver remet le compteur à zéro
+        if: github.event.schedule != '7,22,37,52 * * * *'
+        run: |
+          curl -sf -X PUT -H "Authorization: Bearer $GITHUB_TOKEN" "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/actions/workflows/surveillance.yml/enable"
