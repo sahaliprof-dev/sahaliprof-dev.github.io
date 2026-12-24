@@ -139,7 +139,7 @@ legend{padding:0}
 <script src="pdf-lib.min.js"></script>
 <script>
 (function(){
-var RECTS={"abonnement": {"prestataire": {"page": 2, "x": 62.7, "y": 321.4, "w": 229.9, "h": 68}, "client": {"page": 2, "x": 302.6, "y": 321.4, "w": 229.9, "h": 68}}, "achat": {"prestataire": {"page": 2, "x": 62.7, "y": 441.8, "w": 229.9, "h": 68}, "client": {"page": 2, "x": 302.6, "y": 441.8, "w": 229.9, "h": 68}}};
+var RECTS={"abonnement": {"prestataire": {"page": 4, "x": 60.0, "y": 347.5, "w": 232.6, "h": 72}, "client": {"page": 4, "x": 302.6, "y": 347.5, "w": 232.6, "h": 72}}, "achat": {"prestataire": {"page": 2, "x": 62.7, "y": 441.8, "w": 229.9, "h": 68}, "client": {"page": 2, "x": 302.6, "y": 441.8, "w": 229.9, "h": 68}}};
 var $=function(i){return document.getElementById(i)};
 var P=new URLSearchParams(location.search);
 var prix=P.get('prix')==='290'?290:390;
@@ -157,7 +157,7 @@ var CH=[
  ['ville','Ville où vous signez','address-level2',0,'']];
 $('champs').innerHTML=CH.map(function(c){return '<div class="f'+(c[3]?' half':'')+'"><label for="'+c[0]+'">'+c[1]+(c[0]==='domaine'?' (facultatif)':'')+'</label><input id="'+c[0]+'" name="'+c[0]+'" maxlength="'+(c[0]==='adresse'?150:90)+'" autocomplete="'+c[2]+'"'+(c[5]?' inputmode="'+c[5]+'"':'')+' aria-describedby="h-'+c[0]+' e-'+c[0]+'">'+(c[4]?'<small id="h-'+c[0]+'">'+c[4]+'</small>':'')+'<span class="e" id="e-'+c[0]+'" hidden></span></div>'}).join('');
 var RES={
- abonnement:['39 € par mois pendant 12 mois (468 € au total), puis 25 € par mois','Première mensualité le jour de la mise en ligne','Vous pouvez arrêter librement pendant les 30 jours qui suivent la mise en ligne','Du 31e jour à la fin du 12e mois, les mensualités restantes sont dues si vous arrêtez','Le site est à vous après 12 mensualités payées'],
+ abonnement:['39 € par mois pendant 12 mois (468 € au total), puis 25 € par mois','Première mensualité le jour de la mise en ligne','Vous pouvez arrêter librement pendant les 30 jours qui suivent la mise en ligne : seule la première mensualité est due','Après ces 30 jours, les 468 € de la première année sont dus en entier, même si vous arrêtez avant','En cas d\'impayé, le site peut être suspendu après 15 jours, puis le solde de la première année devient dû en une fois','Site en panne plus de 2 jours ouvrés : la mensualité suivante est offerte, sur simple demande','Le site est à vous après paiement des 468 €'],
  achat:[prix+' € en tout : '+prix/2+' € à la commande, '+prix/2+' € à la livraison','Hébergement compris, sans frais mensuels','Si vous annulez après avoir payé l\'acompte et avant la mise en ligne, il n\'est pas remboursé','Le site est à vous dès le solde payé']};
 document.querySelector('[data-prix]').textContent=prix;
 function formule(){return document.querySelector('[name=formule]:checked').value}
@@ -239,6 +239,7 @@ $('form').addEventListener('submit',async function(e){
   Object.keys(v).forEach(function(n){var t=form.getTextField(n),x=net(font,v[n]),w=t.acroField.getWidgets()[0].getRectangle().width-8,l=font.widthOfTextAtSize(x,10);
    t.setText(x);t.setFontSize(l>w?Math.max(4.5,Math.floor(100*w/l)/10):10);t.enableReadOnly()});
   ['accepte'].concat(k==='achat'?['opt_domaine','opt_maj']:[]).forEach(function(n){var c=form.getCheckBox(n);if(n==='accepte'||document.querySelector('[name='+n+']').checked)c.check();c.enableReadOnly()});
+  if(k==='abonnement')form.getCheckBox('demarrage').enableReadOnly(); // signature à distance : case sans objet
   form.updateFieldAppearances(font);
   await poser(doc,k,'client',pad.png(),'Signé en ligne par '+v.representant+' le '+q.j+' à '+q.h);
   doc.setSubject('atelier-calibre:'+k+':client');
