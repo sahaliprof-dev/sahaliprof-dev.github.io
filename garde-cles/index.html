@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Garde-Clés · Votre site survivrait-il à un blocage ?</title>
+<meta name="description" content="Test gratuit en 7 questions : pourriez-vous remettre votre site en ligne si votre hébergeur bloquait votre compte ? Contrôle complet à 79 €.">
+<link rel="canonical" href="https://sahaliprof-dev.github.io/garde-cles/">
+<meta property="og:title" content="Votre site survivrait-il à un blocage ?">
+<meta property="og:description" content="7 questions, une note sur 100 et la liste de ce qu'il faut mettre à l'abri. Gratuit, sans inscription.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://sahaliprof-dev.github.io/garde-cles/">
+<meta property="og:image" content="https://sahaliprof-dev.github.io/garde-cles/partage.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23e4002b' stroke-width='3'%3E%3Ccircle cx='8' cy='13' r='5.5'/%3E%3Cpath d='M13.5 13H25M20 13v6M24 13v4'/%3E%3C/svg%3E">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;src:url(archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff;--ink:#111;--mute:#595959;--line:#d4d4d4;--soft:#f1f1f1;--red:#e4002b;--onred:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0e0e;--ink:#f4f4f4;--mute:#adadad;--line:#3a3a3a;--soft:#1c1c1c;--red:#ff4d63;--onred:#140003}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Archivo,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;border-top:10px solid var(--ink)}
+::selection{background:var(--red);color:var(--onred)}
+.w{max-width:1040px;margin:auto;padding-inline:max(18px,4vw)}
+h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.08;letter-spacing:-.015em;margin:0;text-wrap:balance}
+h1{font-size:clamp(33px,6.6vw,60px);max-width:17ch}
+h2{font-size:clamp(27px,4.6vw,40px);max-width:22ch}
+h3{font-size:19px;line-height:1.25}
+p{margin:12px 0 0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+button,.btn{display:inline-block;font:600 17px/1.25 Archivo,Helvetica,Arial,sans-serif;min-height:50px;padding:13px 20px;border:2px solid var(--ink);border-radius:2px;background:var(--bg);color:var(--ink);text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{background:var(--soft)}
+.go{background:var(--red);border-color:var(--red);color:var(--onred)}.go:hover{background:var(--red);filter:brightness(.9)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+header.w{display:flex;justify-content:space-between;align-items:center;gap:14px;padding-block:14px;font-size:15px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:112%;font-size:20px}.logo svg{color:var(--red)}
+.top{padding-block:clamp(22px,4vw,48px)}
+.test{border-top:3px solid var(--ink);margin-top:clamp(26px,4vw,44px);padding-top:18px;min-height:330px}
+.q{display:grid;grid-template-columns:clamp(74px,18vw,190px) 1fr;gap:6px 20px}
+.n{font-stretch:112%;font-weight:800;font-size:clamp(52px,14vw,128px);line-height:.86;letter-spacing:-.04em}
+.n small{display:block;font-size:15px;line-height:1.3;letter-spacing:0;font-weight:600;font-stretch:100%;margin-top:10px}
+.q h2{font-size:clamp(23px,4vw,34px);outline:0}
+.rep{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;max-width:560px}
+.q>.rep,.q>.nav{grid-column:1/-1}
+@media(min-width:640px){.q>.rep,.q>.nav{grid-column:2}}
+.rep button{padding-inline:8px}.rep button:hover{background:var(--ink);color:var(--bg)}
+.rep button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.nav{margin-top:14px}.nav button{border:0;padding:8px 0;min-height:44px;font-size:16px;text-decoration:underline;text-underline-offset:3px;background:none}
+.bas{color:var(--red)}
+.list{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{border-bottom:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:28px 1fr;gap:12px}
+.list svg{margin-top:1px}.list p{margin-top:2px;color:var(--mute)}
+section{border-top:3px solid var(--ink);padding-block:clamp(36px,6vw,72px)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:10px}
+.cols .list{margin-top:14px}
+.offre{background:var(--red);color:var(--onred);border:0}
+.offre ::selection{background:var(--onred);color:var(--red)}
+.prix{font-stretch:112%;font-weight:800;font-size:clamp(76px,20vw,190px);line-height:.86;letter-spacing:-.05em;margin-top:20px}
+.offre .list,.offre .list li{border-color:currentColor}.offre .list p{color:inherit}
+.offre .btn{background:var(--onred);border-color:var(--onred);color:var(--red)}.offre .btn:hover{background:var(--onred);filter:brightness(.93)}
+.offre :focus-visible{outline-color:var(--onred)}
+ol.et{list-style:none;counter-reset:e;padding:0;margin:26px 0 0}
+ol.et li{counter-increment:e;display:grid;grid-template-columns:clamp(50px,12vw,110px) 1fr;border-top:1px solid var(--line);padding:16px 0}
+ol.et li::before{content:counter(e);font-stretch:112%;font-weight:800;font-size:clamp(34px,7vw,56px);line-height:.95}
+ol.et p{margin-top:4px}
+details{border-top:1px solid var(--line)}details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:700;padding:15px 0;cursor:pointer}details p{margin:0 0 18px}
+footer{border-top:1px solid var(--line);padding-block:22px 40px;font-size:15px;color:var(--mute)}footer p{max-width:none;margin:4px 0 0}
+.num{user-select:all;font-weight:700;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="w">
+  <span class="logo"><svg width="28" height="28" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="8" cy="13" r="5.5"/><path d="M13.5 13H25M20 13v6M24 13v4"/></svg>Garde-Clés</span>
+  <a href="/">par Atelier Calibre</a>
+</header>
+
+<main>
+<div class="w top">
+  <h1>Demain, votre hébergeur bloque votre compte. Votre site revient‑il en ligne ?</h1>
+  <p>Répondez à 7 questions. Vous aurez une note sur 100 et la liste de ce qu'il faut mettre à l'abri. Gratuit, sans inscription : vos réponses restent dans votre navigateur.</p>
+  <div class="test" id="test"><noscript><p>Le test a besoin de JavaScript. Vous pouvez aussi me poser vos questions sur WhatsApp au 06 98 71 18 48.</p></noscript></div>
+</div>
+
+<section class="offre" id="controle"><div class="w">
+  <h2>Je prépare votre plan de secours avec vous</h2>
+  <div class="prix">79 €</div>
+  <p><b>Le contrôle d'autonomie, payé une seule fois.</b> Pour un site vitrine et un nom de domaine. Aucun abonnement. Le transfert du domaine et le déménagement du site ne sont pas compris.</p>
+  <ul class="list">
+    <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><div><h3>Le titulaire de votre domaine vérifié</h3><p>Vous savez à qui il appartient et quand il expire.</p></div></li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><div><h3>Une copie de votre site, vérifiée</h3><p>Je contrôle que les fichiers s'ouvrent et que rien ne manque avant de vous la remettre.</p></div></li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><div><h3>Vos réglages DNS notés</h3><p>Site, e-mails et vérifications, dans un document lisible.</p></div></li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><div><h3>Vos dates et vos prix de renouvellement</h3><p>Avec un rappel à mettre dans votre agenda.</p></div></li>
+    <li><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg><div><h3>Votre fiche de secours</h3><p>Une page à suivre si le site tombe ou si le compte est bloqué.</p></div></li>
+  </ul>
+  <div class="row"><a class="btn" data-wa href="https://wa.me/33698711848?text=Bonjour%2C%20je%20voudrais%20un%20contr%C3%B4le%20d%27autonomie%20pour%20mon%20site." rel="noopener">Demander mon contrôle sur WhatsApp</a></div>
+  <p>Ou écrivez au <span class="num">06 98 71 18 48</span>, ou à <a href="mailto:sahali.prof@gmail.com?subject=Contr%C3%B4le%20d%27autonomie">sahali.prof@gmail.com</a>.</p>
+</div></section>
+
+<section><div class="w">
+  <h2>Comment se passe le contrôle</h2>
+  <ol class="et">
+    <li><div><h3>Vous m'envoyez l'adresse de votre site</h3><p>Je vous dis si le contrôle lui convient. Ce premier échange est gratuit.</p></div></li>
+    <li><div><h3>On fixe la date et le contenu par écrit</h3><p>Vous payez par carte seulement après cet accord.</p></div></li>
+    <li><div><h3>Vous m'ouvrez un accès temporaire</h3><p>Vous le créez depuis votre compte, puis vous le supprimez à la fin. Ne m'envoyez jamais votre mot de passe.</p></div></li>
+    <li><div><h3>Vous recevez votre copie et votre fiche de secours</h3><p>Elles sont à vous. Vous les gardez sur votre ordinateur et sur une clé USB.</p></div></li>
+  </ol>
+</div></section>
+
+<section><div class="w">
+  <h2>Questions fréquentes</h2>
+  <div style="margin-top:22px">
+    <details><summary>Dois-je changer d'hébergeur ?</summary><p>Non. Le contrôle fonctionne avec votre hébergeur actuel. Il vous permet de partir plus vite si vous en avez besoin un jour.</p></details>
+    <details><summary>Le contrôle empêche-t-il les pannes et les blocages ?</summary><p>Non, personne ne peut le garantir. Vous aurez une copie, vos réglages et la marche à suivre pour remettre votre site en ligne.</p></details>
+    <details><summary>Mon site est une boutique en ligne. C'est aussi 79 € ?</summary><p>Non. Une boutique contient des commandes et des clients, donc la copie demande plus de travail. Envoyez-moi l'adresse, je vous donne un prix avant de commencer.</p></details>
+    <details><summary>Mon compte est déjà bloqué. Pouvez-vous m'aider ?</summary><p>Écrivez-moi avec le message reçu de votre hébergeur. Je vous dirai franchement ce qui paraît possible. La décision de débloquer le compte appartient à l'hébergeur.</p></details>
+    <details><summary>Je n'ai pas encore de site</summary><p>Je crée des sites vitrines pour 39 € par mois pendant 12 mois, puis 25 €. Le nom de domaine est enregistré à votre nom. <a href="/">Voir l'offre</a>.</p></details>
+    <details><summary>Êtes-vous payé par un hébergeur ?</summary><p>Non. Je ne touche aucune commission quand je vous conseille un hébergeur.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="w">
+  <p>Atelier Calibre · Sahali Abourare, entrepreneur individuel (EI)</p>
+  <p>2 rue Paul Painlevé, 01000 Bourg-en-Bresse · SIREN 132 761 131 · RNE · APE 74.90B</p>
+  <p>Offre réservée aux professionnels. TVA non applicable, art. 293 B du CGI.</p>
+  <p>Hébergement : GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis</p>
+  <p><a href="/confidentialite/">Politique de confidentialité</a></p>
+</div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const OUI='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 13l5 5L20 6"/></svg>';
+const NON='<svg class="bas" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+// question, aide, poids, point acquis, conseil si non
+const Q=[
+["Avez-vous chez vous une copie complète du site, faite il y a moins d'un mois ?","Les fichiers, et la base de données si votre site en utilise une.",25,"Copie récente chez vous","Téléchargez les fichiers et la base de données, puis gardez-les hors de votre hébergeur."],
+["Êtes-vous le titulaire officiel de votre nom de domaine ?","Le contrat doit être à votre nom ou à celui de votre entreprise, pas à celui du prestataire.",20,"Domaine à votre nom","Demandez à votre prestataire qui est inscrit comme titulaire. Faites corriger si ce n'est pas vous."],
+["Votre nom de domaine est-il géré par une autre société que votre hébergeur ?","Vous recevez alors deux factures, de deux sociétés différentes.",15,"Domaine et hébergement séparés","Avec un seul compte pour tout, un blocage peut toucher le site et le domaine. Un transfert les sépare."],
+["Avez-vous noté les réglages DNS de votre domaine ?","C'est la liste qui dirige les visiteurs vers le site et les e-mails vers votre boîte.",10,"Réglages DNS notés","Faites une capture ou un export de la liste. Sans elle, vos e-mails peuvent s'arrêter pendant un déménagement."],
+["L'adresse e-mail de votre compte client fonctionne-t-elle si le site tombe ?","Une adresse du type contact@votresite.fr peut tomber en même temps que lui.",10,"Adresse de contact indépendante","Mettez sur votre compte client une adresse qui ne dépend pas de votre domaine."],
+["Connaissez-vous la date et le prix du prochain renouvellement ?","Le prix sans la promotion du départ.",10,"Prochaine échéance connue","Regardez la date et le prix plein dans votre espace client, puis mettez un rappel 45 jours avant."],
+["Savez-vous où remettre votre site en ligne si votre hébergeur vous lâche ?","Un autre hébergeur déjà choisi, capable de recevoir votre copie.",10,"Hébergeur de secours choisi","Choisissez un second hébergeur maintenant, au calme. Vérifiez qu'il accepte votre type de site."]];
+let r=[],i=0;
+try{const s=JSON.parse(sessionStorage.getItem('gc'));if(Array.isArray(s?.r)&&s.r.length<=7&&s.r.every(x=>['oui','non','nsp'].includes(x))){r=s.r;i=Math.min(r.length,7)}}catch(e){}
+const garde=()=>{try{sessionStorage.setItem('gc',JSON.stringify({r}))}catch(e){}};
+const wa=t=>'https://wa.me/33698711848?text='+encodeURIComponent(t);
+const note=()=>Q.reduce((a,q,k)=>a+(r[k]==='oui'?q[2]:0),0);
+function dessine(focus){
+ const t=$('test');
+ if(i<7){const q=Q[i];
+  t.innerHTML=`<div class="q"><div class="n" aria-hidden="true">${i+1}<small>sur 7</small></div><div><h2 tabindex="-1" id="tq" aria-label="Question ${i+1} sur 7. ${q[0]}">${q[0]}</h2><p class="mute">${q[1]}</p></div><div class="rep" role="group" aria-labelledby="tq">${[['oui','Oui'],['non','Non'],['nsp','Je ne sais pas']].map(o=>`<button type="button" data-r="${o[0]}" aria-pressed="${r[i]===o[0]}">${o[1]}</button>`).join('')}</div>${i?'<div class="nav"><button type="button" data-b="retour">Question précédente</button></div>':''}</div>`;
+ }else{const n=note(),m=Q.map((q,k)=>[q,k]).filter(x=>r[x[1]]!=='oui').sort((a,b)=>b[0][2]-a[0][2]),ok=Q.filter((q,k)=>r[k]==='oui');
+  const titre=n>=85?'Vous pouvez partir quand vous voulez':n>=60?'Vous y êtes presque':n>=35?'Un blocage vous mettrait en difficulté':'Un blocage vous mettrait hors ligne';
+  const texte=!m.length?'Tout est en place. Refaites une copie chaque mois et après chaque changement.':`${m.length===1?'Un point est':m.length+' points sont'} à régler ou à vérifier. Commencez par le premier : c'est celui qui compte le plus.`;
+  const msg=`Bonjour, j'ai fait le test Garde-Clés : ${n} sur 100.${m.length?' À régler : '+m.map(x=>x[0][3].toLowerCase().replace('dns','DNS')).join(', ')+'.':''} Je voudrais un contrôle d'autonomie. Mon site : `;
+  t.innerHTML=`<div class="q"><div class="n ${n<60?'bas':''}">${n}<small>sur 100</small></div><div><h2 tabindex="-1" id="tq">${titre}</h2><p>${texte}</p></div></div>
+  ${m.length?`<ul class="list">${m.map(x=>`<li>${NON}<div><h3>${x[0][3]}${r[x[1]]==='nsp'?' : à vérifier':' : à régler'}</h3><p>${x[0][4]}</p></div></li>`).join('')}</ul>`:''}
+  ${ok.length?`<ul class="list" ${m.length?'style="margin-top:0;border-top:0"':''}>${ok.map(q=>`<li>${OUI}<h3>${q[3]}</h3></li>`).join('')}</ul>`:''}
+  <div class="row">${m.length?`<a class="btn go" href="#controle">Voir le contrôle à 79 €</a>`:''}<button type="button" data-b="refaire">Refaire le test</button></div>`;
+  document.querySelector('[data-wa]').href=m.length?wa(msg):wa("Bonjour, je voudrais un contrôle d'autonomie pour mon site : ");
+ }
+ if(focus)$('tq').focus({preventScroll:true}),t.getBoundingClientRect().top<0&&t.scrollIntoView();
+}
+$('test').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.r){r[i]=b.dataset.r;i++}
+ else if(b.dataset.b==='retour'){i--}
+ else{r=[];i=0}
+ garde();dessine(true)});
+dessine(false);
+}
+</script>
+</body>
+</html>
