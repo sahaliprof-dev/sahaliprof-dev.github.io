@@ -3,3 +3,4 @@ https://sahaliprof-dev.github.io/ | Atelier Calibre
 https://sahaliprof-dev.github.io/mayotte/ | Atelier Calibre
 https://sahaliprof-dev.github.io/contrat/ | contrat
 https://www.maintenanceiq.fr/ | MaintenanceIQ
+https://sahaliprof-dev.github.io/essai-alerte/ | essai
