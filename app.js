@@ -44,7 +44,7 @@ const icO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="c
 /* Espaces insécables du français : ponctuation double, guillemets, nombre et unité. */
 const fr=h=>h.replace(/ (?=[:;?!»](?:[\s<"]|$))/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/(\d) (?=(?:V|A|W|N|Hz|bar|mm|kW|tr|Ω|%|cm|m|dB|N·m|MPa|L|cartes?|jours?|minutes)(?![\wà-ÿ]))/g,"$1\u00a0");
 (function voir(o){for(const k in o)if(typeof o[k]==="string"){if(k!=="id"&&k!=="t"&&k!=="k")o[k]=fr(o[k])}else if(o[k]&&typeof o[k]==="object")voir(o[k])})([CARTES,PANNES]);
-const rendre=(h,foc="h1")=>{app.innerHTML=fr(h);scrollTo(0,0);const f=$(foc,app);if(f&&pret){f.tabIndex=-1;f.focus({preventScroll:true})}};
+const rendre=(h,foc="h1")=>{app.innerHTML=fr(h).replace(/[A-Za-zÀ-ÿœŒ]+(?:-t)?-(?:ils?|elles?|tu|on|je|vous)(?![\wÀ-ÿ-])/g,'<span class="uni">$&</span>');scrollTo(0,0);const f=$(foc,app);if(f&&pret){f.tabIndex=-1;f.focus({preventScroll:true})}};
 let pret=false,se=null,pa=null;
 
 /* ---------- Accueil ---------- */

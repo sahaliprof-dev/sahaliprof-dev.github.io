@@ -77,3 +77,4 @@ a.ligne:hover b,button.ligne:hover b{text-decoration:underline;text-underline-of
 .large{margin-top:32px!important}
 @media (max-width:360px){.ligne{gap:8px}.haut nav a{padding:10px 6px}}
 @media (max-height:700px){.appareil{gap:6px;padding:8px 12px calc(8px + env(safe-area-inset-bottom))}.appareil .btn{min-height:46px;padding:8px}.ecran output{font-size:1.375rem}}
+.uni{white-space:nowrap}
