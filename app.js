@@ -43,7 +43,7 @@ const voyant=e=>`<span class="voyant ${e[0]}"><i></i>${e[1]}</span>`;
 const icO='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',icK='<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',icS='<svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true"><path d="M14 3 26 25H2Z" fill="#FFC400" stroke="#14212B" stroke-width="2" stroke-linejoin="round"/><path d="M14 11v7M14 21.2v.3" stroke="#14212B" stroke-width="2.6" stroke-linecap="round"/></svg>',fl='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
 /* Espaces insécables du français : ponctuation double, guillemets, nombre et unité. */
 const fr=h=>h.replace(/ (?=[:;?!»](?:[\s<"]|$))/g,"\u00a0").replace(/« /g,"«\u00a0").replace(/(\d) (?=(?:V|A|W|N|Hz|bar|mm|kW|tr|Ω|%|cm|m|dB|N·m|MPa|L|cartes?|jours?|minutes)(?![\wà-ÿ]))/g,"$1\u00a0");
-(function voir(o){for(const k in o)if(typeof o[k]==="string"){if(k!=="id"&&k!=="t"&&k!=="k")o[k]=fr(o[k])}else if(o[k]&&typeof o[k]==="object")voir(o[k])})([CARTES,PANNES]);
+(function voir(o){for(const k in o)if(typeof o[k]==="string"){if(k!=="id"&&k!=="t"&&k!=="k")o[k]=fr(o[k]).replace(/(\d\d)-(?=\d\d)/g,"$1\u2060-\u2060")}else if(o[k]&&typeof o[k]==="object")voir(o[k])})([CARTES,PANNES]);
 const rendre=(h,foc="h1")=>{app.innerHTML=fr(h).replace(/[A-Za-zÀ-ÿœŒ]+(?:-t)?-(?:ils?|elles?|tu|on|je|vous)(?![\wÀ-ÿ-])/g,'<span class="uni">$&</span>');scrollTo(0,0);const f=$(foc,app);if(f&&pret){f.tabIndex=-1;f.focus({preventScroll:true})}};
 let pret=false,se=null,pa=null;
 
@@ -151,21 +151,21 @@ function etapeMesure(){
  app.querySelectorAll(".pt").forEach(g=>{const x=p.pts.find(y=>y[0]===g.dataset.p);g.setAttribute("aria-label",`${x[0]}, ${x[1]}`);const f=()=>{if(!pa.m.includes(x[0]))pa.m.push(x[0]);maj(x[0]);$("#cau").disabled=false};g.onclick=f;g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();f()}}});
  maj();$("#cau").onclick=etapeCause;
 }
-const releve=()=>`<ul class="mesures">${pa.m.map(k=>{const x=pa.p.pts.find(y=>y[0]===k);return`<li><b>${x[0]}</b><span>${x[1]}</span><b>${x[2]}</b></li>`}).join("")}</ul>`;
+const releve=()=>`<ul class="mesures">${pa.p.pts.filter(x=>pa.m.includes(x[0])).map(x=>{return`<li><b>${x[0]}</b><span>${x[1]}</span><b>${x[2]}</b></li>`}).join("")}</ul>`;
 function etapeCause(){
- const p=pa.p;rendre(`<div class="pile"><h1>Quel élément est en cause ?</h1></div><section class="pile" style="margin-top:16px"><h2>Tes relevés</h2>${releve()}</section><div class="choix large">${p.causes.map((c,i)=>`<button data-i="${i}">${c[1]}</button>`).join("")}</div><div id="fb" aria-live="polite"></div><div class="actions" id="ac"><button class="btn vide" id="re">Revenir au schéma</button></div>`);
+ const p=pa.p;rendre(`<div class="pile"><h1>Quel élément est en cause ?</h1></div><section class="pile" style="margin-top:16px"><h2>Tes relevés</h2>${releve()}</section><div class="choix large">${p.causes.map((c,i)=>`<button data-i="${i}">${c[1]}</button>`).join("")}</div><div id="fb" aria-live="polite"></div><div class="actions fixe" id="ac"><button class="btn vide" id="re">Revenir au schéma</button></div>`);
  $("#re").onclick=etapeMesure;
  app.querySelectorAll(".choix button").forEach(b=>b.onclick=()=>{const c=p.causes[b.dataset.i];b.classList.add(c[2]?"bon":"mauvais");b.disabled=true;
   $("#fb").innerHTML=`<div class="retour ${c[2]?"ok":"ko"}" style="margin-top:14px"><h2>${c[2]?icO+"Cause trouvée":icK+"Ce n'est pas lui"}</h2><p>${c[3]}</p></div>`;
   if(c[2]){app.querySelectorAll(".choix button").forEach(q=>q.disabled=true);$("#ac").innerHTML=`<button class="btn" id="nx">Et maintenant ?</button>`;$("#nx").onclick=etapeAction;$("#nx").focus({preventScroll:true})}else pa.err++;
-  $("#fb").scrollIntoView({block:"nearest",behavior:"smooth"})});
+  $(c[2]?"#ac":"#fb").scrollIntoView({block:"nearest",behavior:"smooth"})});
 }
 function etapeAction(){
- const p=pa.p;rendre(`<div class="pile"><h1>${p.q2}</h1></div><div class="choix" style="margin-top:16px">${p.act.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join("")}</div><div id="fb" aria-live="polite"></div><div class="actions" id="ac"></div>`);
+ const p=pa.p;rendre(`<div class="pile"><h1>${p.q2}</h1></div><div class="choix" style="margin-top:16px">${p.act.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join("")}</div><div id="fb" aria-live="polite"></div><div class="actions fixe" id="ac"></div>`);
  app.querySelectorAll(".choix button").forEach(b=>b.onclick=()=>{const a=p.act[b.dataset.i];b.classList.add(a[1]?"bon":"mauvais");b.disabled=true;
   $("#fb").innerHTML=`<div class="retour ${a[1]?"ok":"ko"}" style="margin-top:14px"><h2>${a[1]?icO+"Bonne décision":icK+"Dangereux"}</h2><p>${a[2]}</p></div>`;
   if(a[1]){app.querySelectorAll(".choix button").forEach(q=>q.disabled=true);$("#ac").innerHTML=`<button class="btn" id="nx">Voir le bilan de la panne</button>`;$("#nx").onclick=finPanne;$("#nx").focus({preventScroll:true})}else pa.err++;
-  $("#fb").scrollIntoView({block:"nearest",behavior:"smooth"})});
+  $(a[1]?"#ac":"#fb").scrollIntoView({block:"nearest",behavior:"smooth"})});
 }
 function finPanne(){
  const p=pa.p,a=jour();st.pannes[p.id]={ok:pa.err===0,m:pa.m.length,d:a};if(!st.jours.includes(a))st.jours.push(a);save();
