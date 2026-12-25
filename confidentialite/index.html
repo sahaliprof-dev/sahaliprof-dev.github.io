@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Politique de confidentialité · Atelier Calibre</title>
+<meta name="description" content="Quelles données Atelier Calibre utilise, pourquoi, combien de temps, et comment vous y opposer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 6h22v5H14v15H9V11H4z' fill='%231F4E8C'/%3E%3Cpath d='M14 16h8v4h-8z' fill='%23F2B705'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+  --bg:#F4F5F2; --surface:#FFFFFF; --ink:#18202B; --muted:#5A6472; --line:#D9DDD6;
+  --accent:#1F4E8C; --accent-ink:#FFFFFF; --mark:#F2B705; --ok:#1E7A4C;
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#12171E; --surface:#1A212B; --ink:#E9ECEF; --muted:#9AA4B1; --line:#2C3542;
+  --accent:#6E9FE0; --accent-ink:#0E1620; --mark:#F2C230; --ok:#4CC08A; color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 48px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--display);font-stretch:80%;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,9vw,4rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,5.5vw,2.2rem);font-weight:750}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0;max-width:62ch}
+a{color:var(--accent)}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--display);font-stretch:80%;font-weight:800;font-size:1.15rem}
+.brand svg{width:28px;height:28px;flex:none}
+.ruler{height:14px;background:
+  repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px) bottom/100% 6px no-repeat,
+  repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px) bottom/100% 14px no-repeat;opacity:.35}
+.hero{display:flex;flex-direction:column;gap:20px}
+.hero h1 mark{background:linear-gradient(transparent 62%,var(--mark) 62% 92%,transparent 92%);color:inherit;padding:0 .05em}
+.lead{font-size:1.1rem;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:var(--accent-ink);text-decoration:none;
+  padding:14px 20px;border-radius:6px;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn:focus-visible,.copy:focus-visible,summary:focus-visible,.phone:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--mono);font-size:.85rem;color:var(--muted)}
+.facts span::before{content:"▸ ";color:var(--accent)}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:20px;padding:0;list-style:none}
+.list li{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;gap:10px;min-width:0}
+.list li b{display:block}
+.list li small{color:var(--muted);font-size:.9rem}
+.tick{color:var(--ok);font-weight:700;flex:none}
+.steps{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-direction:column;gap:18px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;counter-increment:s}
+.steps li::before{content:counter(s);font-family:var(--display);font-stretch:80%;font-weight:800;font-size:1.6rem;
+  width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--accent);color:var(--accent);border-radius:50%}
+.steps p{color:var(--muted)}
+.devis{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:20px;overflow:hidden}
+.devis header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:16px 18px;border-bottom:1px dashed var(--line)}
+.devis table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.devis td{padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.devis td:last-child{text-align:right;white-space:nowrap;font-family:var(--mono)}
+.devis td small{display:block;color:var(--muted);font-size:.85rem}
+.strike{text-decoration:line-through;color:var(--muted);margin-right:6px}
+.price-big{font-family:var(--display);font-stretch:80%;font-weight:800;font-size:1.6rem;color:var(--accent)}
+.badge{display:inline-block;background:var(--mark);color:#18202B;font-family:var(--mono);font-size:.7rem;padding:2px 7px;border-radius:3px;letter-spacing:.04em;text-transform:uppercase;margin-left:6px;vertical-align:middle}
+.devis footer{padding:14px 18px;color:var(--muted);font-size:.9rem}
+.choix th,.choix td{text-align:left!important;white-space:normal!important;font-family:var(--body)!important}
+.choix th{padding:12px 18px;border-bottom:1px solid var(--line);vertical-align:top;font-weight:600}
+.choix thead th{font-family:var(--display)!important;font-stretch:80%;font-size:1.2rem;font-weight:750}
+.choix tbody th{width:28%}
+.choix .price-big{display:block;line-height:1.1}
+@media (max-width:480px){.choix th,.choix td{padding:11px 10px!important;font-size:.9rem}.choix thead th{font-size:1.1rem}}
+.essai{margin-top:20px;display:flex;flex-direction:column;gap:6px}
+.essai p{color:var(--muted)}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin-top:20px}
+.phone{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.screen{border-radius:8px;overflow:hidden;aspect-ratio:9/13;max-width:100%;display:flex;flex-direction:column;font-size:.72rem;line-height:1.3}
+.screen .top{padding:16px 12px;color:#fff;display:flex;flex-direction:column;gap:6px;flex:1;justify-content:flex-end}
+.screen .top strong{font-family:var(--display);font-stretch:80%;font-size:1.15rem;line-height:1.05}
+.screen .stars{color:#FFD24A;letter-spacing:1px}
+.screen .bot{background:#fff;color:#18202B;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.screen .pill{background:#18202B;color:#fff;border-radius:999px;padding:6px 10px;text-align:center;font-weight:600}
+.s1 .top{background:linear-gradient(160deg,#0F5E8C,#0A3B57)}
+.s2 .top{background:linear-gradient(160deg,#8C3B5E,#4F1F35)}
+.s3 .top{background:linear-gradient(160deg,#A0521C,#5A2A0B)}
+.cap{font-size:.85rem;color:var(--muted);padding:0 4px 4px}
+.cap b{color:var(--ink)}
+.cap .go{display:block;margin-top:4px;color:var(--accent);font-weight:600}
+.note{font-size:.85rem;color:var(--muted);margin-top:10px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:0 16px}
+details+details{margin-top:8px}
+summary{cursor:pointer;font-weight:600;padding:14px 0}
+details p{padding-bottom:14px;color:var(--muted)}
+.faq{margin-top:20px}
+.contact{background:var(--accent);color:var(--accent-ink);border-radius:10px;padding:24px 20px;display:flex;flex-direction:column;gap:14px}
+.contact h2{color:var(--accent-ink)}
+.contact .btn{background:var(--accent-ink);color:var(--accent)}
+.num{font-family:var(--mono);font-size:1.3rem;user-select:all}
+.copy{background:transparent;border:1.5px solid currentColor;color:inherit;font:inherit;padding:8px 12px;border-radius:6px;cursor:pointer}
+.legal{font-size:.8rem;color:var(--muted);border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;gap:4px}
+@media (prefers-reduced-motion:no-preference){.btn,.phone{transition:transform .15s}.btn:hover,.phone:hover{transform:translateY(-2px)}}
+.txt{display:flex;flex-direction:column;gap:12px}.txt ul{margin:0;padding-left:1.2em;display:grid;gap:8px;max-width:62ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <a class="brand" href="https://sahaliprof-dev.github.io/" style="color:inherit;text-decoration:none"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6h22v5H14v15H9V11H4z" fill="var(--accent)"/><path d="M14 16h8v4h-8z" fill="var(--mark)"/></svg> Atelier Calibre</a>
+    <div class="ruler" aria-hidden="true"></div>
+    <h1>Politique de confidentialité</h1>
+    <p class="lead">Quelles données j'utilise, pourquoi, et comment vous y opposer. Mise à jour le 24 décembre 2026.</p>
+  </section>
+  <section class="txt"><h2>Qui utilise vos données</h2><p>Sahali Abourare, entrepreneur individuel (EI), sous le nom Atelier Calibre. 2 rue Paul Painlevé, 01000 Bourg-en-Bresse. SIREN 132 761 131.</p><p>Pour toute question : <a href="mailto:sahali.prof@gmail.com">sahali.prof@gmail.com</a> ou WhatsApp au 06 98 71 18 48.</p></section>
+  <section class="txt"><h2>Si je vous ai écrit</h2><p>J'écris à des entreprises pour leur proposer un site internet. J'utilise leur nom, leur métier, leur ville et leur adresse e-mail professionnelle.</p><p>Ces informations viennent de sources publiques, comme une fiche Google, une page Facebook professionnelle ou un annuaire. L'e-mail reçu indique la source.</p><p>Je m'appuie sur mon intérêt légitime à présenter mes services à des professionnels. <b>Pour ne plus rien recevoir, répondez « stop ».</b> Je garde alors seulement votre adresse dans une liste d'opposition, pour ne plus vous écrire.</p></section>
+  <section class="txt"><h2>Si vous demandez une maquette ou devenez client</h2><p>J'utilise vos coordonnées, vos textes, vos photos et vos informations de facturation. Elles servent à préparer la maquette, exécuter le contrat et tenir ma comptabilité, qui est une obligation légale.</p><p>Votre numéro de carte est saisi chez Stripe. Je n'y ai pas accès.</p></section>
+  <section class="txt"><h2>Si vous faites le test Garde-Clés</h2><p>Vos réponses restent dans votre navigateur et s'effacent quand vous fermez l'onglet. Je ne les reçois pas. Si vous ouvrez WhatsApp depuis la page, votre note et les points à régler sont écrits dans le message : vous pouvez les modifier ou les supprimer avant l'envoi.</p><p>Si vous commandez un contrôle, j'accède à votre site avec l'accès temporaire que vous créez, seulement pour faire ce contrôle.</p></section>
+  <section class="txt"><h2>Combien de temps</h2><ul><li>Prospects : trois ans au plus après la collecte ou votre dernier message.</li><li>Clients : pendant le contrat, puis trois ans pour la relation commerciale.</li><li>Factures : dix ans, comme la loi le demande.</li></ul></section>
+  <section class="txt"><h2>Qui d'autre peut y accéder</h2><p>Je ne vends pas vos données. Les services que j'utilise les traitent pour fonctionner :</p><ul><li>Google, pour les e-mails et les polices de ce site</li><li>WhatsApp (Meta), si vous m'écrivez par ce moyen</li><li>Stripe, pour les paiements</li><li>Cloudflare, qui héberge ce site et reçoit l'adresse IP des visiteurs</li><li>Anthropic (Claude), l'assistant qui m'aide à préparer les maquettes et les messages</li></ul><p>Certains de ces services peuvent traiter des données hors de l'Union européenne, notamment aux États-Unis, avec les garanties décrites dans leurs propres politiques.</p></section>
+  <section class="txt"><h2>Cookies</h2><p>Ce site ne dépose pas de cookie publicitaire et n'utilise pas d'outil de mesure d'audience.</p></section>
+  <section class="txt"><h2>Vos droits</h2><p>Vous pouvez demander à voir, corriger, effacer ou récupérer vos données, limiter leur utilisation ou vous y opposer. Écrivez à <a href="mailto:sahali.prof@gmail.com">sahali.prof@gmail.com</a> : je réponds sous un mois.</p><p>Si ma réponse ne vous convient pas, vous pouvez adresser une plainte à la CNIL sur <a href="https://www.cnil.fr/fr/plaintes" rel="noopener">cnil.fr</a>.</p></section>
+  <footer class="legal"><span><a href="https://sahaliprof-dev.github.io/">Retour au site Atelier Calibre</a></span></footer>
+</div>
+</body>
+</html>
