@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Renoncer à un achat HabiliQuiz</title>
+<meta name="description" content="Formulaire de rétractation en ligne pour un achat HabiliQuiz : 14 jours pour changer d'avis, récépissé immédiat.">
+
+<meta name="theme-color" content="#ffc400">
+<link rel="icon" href="../icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icone-180.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#f6f7f8;--card:#fff;--ink:#15191e;--mute:#56606b;--line:#dde1e6;--champ:#8b95a0;--sig:#ffc400;--sigink:#15191e;--ok:#17803f;--okbg:#e6f5ec;--ko:#c4241b;--r:12px;--ease:cubic-bezier(.16,1,.3,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#101418;--card:#1a2027;--ink:#eef1f4;--mute:#a2acb7;--line:#2c343d;--champ:#6b7683;--ok:#4cc27a;--okbg:#12301f;--ko:#ff6b5e}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scrollbar-color:var(--line) var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);caret-color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+::selection{background:var(--sig);color:var(--sigink)}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,9vw,2.9rem)}h2{font-size:1.65rem;margin:36px 0 10px}h1:focus,h2:focus{outline:none}
+p{margin:12px 0 0;max-width:66ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}.note{color:var(--mute);font-size:16px}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:6px}
+.wrap{max-width:640px;margin:0 auto;padding-inline:16px}main{padding-block:28px 56px}
+.haut{background:var(--sig);color:var(--sigink)}.barre{display:flex;align-items:center;gap:12px;min-height:60px}.barre a{display:flex;align-items:center;gap:12px;min-height:44px;font:800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}.haut :focus-visible{outline-color:var(--sigink)}
+.hz{height:10px;background:repeating-linear-gradient(-45deg,var(--sigink) 0 12px,var(--sig) 12px 24px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 22px;border:1.5px solid transparent;border-radius:var(--r);background:var(--sig);color:var(--sigink);font:600 18px/1.2 Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease),filter .2s,border-color .2s}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.6;cursor:default}.btn.vide{background:var(--card);color:var(--ink);border-color:var(--champ)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:480px){.cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+form{margin-top:26px;display:grid;gap:20px}label{font-weight:600;display:block}label+small{display:block;color:var(--mute);font-size:15px;line-height:1.4;margin-top:2px}
+input{width:100%;min-height:52px;margin-top:8px;padding:10px 14px;font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--champ);border-radius:var(--r)}input:focus{outline:3px solid var(--sig);outline-offset:0;border-color:var(--sigink)}input[aria-invalid=true]{border-color:var(--ko)}
+.err{color:var(--ko);font-weight:600;font-size:16px;margin-top:6px}.pot{position:absolute;left:-9999px}
+dl{margin:22px 0 0;border-top:1px solid var(--line)}dl div{padding:12px 0;border-bottom:1px solid var(--line)}dt{color:var(--mute);font-size:15px}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media print{.haut,.cta,.pasimp{display:none}}
+</style>
+</head>
+<body>
+<header class="haut"><div class="wrap barre"><a href="../"><svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36"><path d="M12 2 23 21H1Z" fill="#15191e"/><path d="M13 8l-4 7h3l-1 4 4-7h-3z" fill="#ffc400"/></svg>HabiliQuiz</a></div><div class="hz" aria-hidden="true"></div></header>
+<main class="wrap">
+<section id="e1"><h1 tabindex="-1">Renoncer au contrat</h1>
+ <p>Vous avez 14 jours après l'achat pour changer d'avis, sans donner de raison. Vous êtes remboursé sous 14 jours, avec le moyen de paiement utilisé.</p>
+ <form id="f" novalidate>
+  <div><label for="nom">Nom et prénom</label><input id="nom" name="nom" autocomplete="name" maxlength="120" required aria-describedby="e-nom"><p class="err" id="e-nom" hidden></p></div>
+  <div><label for="achat">Achat concerné</label><small>Par exemple : pack complet, le 4 janvier, ou votre code d'accès.</small><input id="achat" name="achat" maxlength="300" required aria-describedby="e-achat"><p class="err" id="e-achat" hidden></p></div>
+  <div><label for="email">E-mail</label><small>Celui du paiement si possible. L'accusé de réception y sera envoyé.</small><input id="email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="200" required aria-describedby="e-email"><p class="err" id="e-email" hidden></p></div>
+  <div class="cta" style="margin-top:0"><button class="btn">Vérifier ma déclaration</button></div>
+ </form>
+ <p class="note">Vous pouvez aussi écrire à <a href="mailto:sahali.prof@gmail.com">sahali.prof@gmail.com</a>. Vos informations servent uniquement à traiter cette demande.</p></section>
+<section id="e2" hidden><h1 tabindex="-1">Vérifiez avant d'envoyer</h1><p>Je vous informe que je renonce au contrat portant sur l'achat ci-dessous.</p><dl id="r2"></dl>
+ <div class="cta"><button class="btn" type="button" id="ok">Confirmer la rétractation</button><button class="btn vide" type="button" id="modif">Modifier</button></div><p class="err" id="e-env" role="alert" hidden></p></section>
+<section id="e3" hidden><h1 tabindex="-1">Votre rétractation est enregistrée</h1><p>Voici votre récépissé. L'accusé de réception suit par e-mail sous 24 h, et le remboursement sous 14 jours.</p><dl id="r3"></dl>
+ <div class="cta"><button class="btn" type="button" id="tel">Télécharger le récépissé</button><a class="btn vide" href="../">Retour à HabiliQuiz</a></div></section>
+<p class="note pasimp" style="margin-top:36px">Vendeur : Abourare Sahali, entrepreneur individuel, Atelier Calibre. 2 rue Paul Painlevé, 01000 Bourg-en-Bresse. SIRET 132 761 131 00011.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},d={},rec="";
+var MSG={nom:"Indiquez votre nom et votre prénom.",achat:"Indiquez l'achat concerné.",email:"Indiquez une adresse e-mail complète, par exemple nom@exemple.fr."};
+function aller(n){["e1","e2","e3"].forEach(function(x){$(x).hidden=x!==n});scrollTo(0,0);$(n).querySelector("h1").focus({preventScroll:true})}
+function liste(el,l){el.textContent="";l.forEach(function(p){var b=document.createElement("div"),t=document.createElement("dt"),v=document.createElement("dd");t.textContent=p[0];v.textContent=p[1];b.append(t,v);el.append(b)})}
+function etat(k,ko){$("e-"+k).hidden=!ko;$("e-"+k).textContent=ko?MSG[k]:"";$(k).setAttribute("aria-invalid",ko?"true":"false")}
+$("f").addEventListener("submit",function(e){e.preventDefault();var faux=null;
+ ["nom","achat","email"].forEach(function(k){d[k]=$(k).value.trim();var ko=!d[k]||(k==="email"&&!/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]{2,}$/.test(d[k]));etat(k,ko);if(ko&&!faux)faux=$(k)});
+ if(faux){faux.focus();return}
+ liste($("r2"),[["Nom et prénom",d.nom],["Achat concerné",d.achat],["E-mail pour l'accusé de réception",d.email]]);$("e-env").hidden=true;aller("e2")});
+$("modif").onclick=function(){aller("e1")};
+$("ok").onclick=function(){var b=$("ok");b.disabled=true;b.textContent="Envoi en cours";$("e-env").hidden=true;
+ fetch("../api/retractation",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(r){
+  if(r.etat!=="ok")throw 0;
+  var q=new Date(r.recu).toLocaleString("fr-FR",{dateStyle:"long",timeStyle:"medium",timeZone:"Europe/Paris"})+" (heure de Paris)";
+  var l=[["Récépissé",r.recepisse],["Reçu le",q],["Nom et prénom",r.nom],["Achat concerné",r.achat],["E-mail",r.email]];liste($("r3"),l);
+  rec="RÉCÉPISSÉ DE RÉTRACTATION\r\nHabiliQuiz, Atelier Calibre (Abourare Sahali, SIRET 132 761 131 00011)\r\n\r\nDéclaration : je renonce au contrat portant sur l'achat ci-dessous.\r\n\r\n"+l.map(function(p){return p[0]+" : "+p[1]}).join("\r\n")+"\r\n\r\nContact : sahali.prof@gmail.com\r\n";aller("e3")
+ }).catch(function(){$("e-env").innerHTML='L\'envoi n\'a pas marché. Réessayez, ou écrivez à <a href="mailto:sahali.prof@gmail.com?subject=R%C3%A9tractation%20HabiliQuiz">sahali.prof@gmail.com</a> : votre e-mail a la même valeur.';$("e-env").hidden=false}).then(function(){b.disabled=false;b.textContent="Confirmer la rétractation"})};
+$("tel").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rec],{type:"text/plain;charset=utf-8"}));a.download="recepisse-retractation-habiliquiz.txt";document.body.append(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},5000)};
+})();
+</script>
+</body>
+</html>

@@ -21,7 +21,9 @@
 @font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(../fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
 @font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f8,#101418);--card:light-dark(#fff,#1a2027);--ink:light-dark(#15191e,#eef1f4);--mute:light-dark(#56606b,#a2acb7);--line:light-dark(#dde1e6,#2c343d);--sig:#ffc400;--sigink:#15191e;--ok:light-dark(#17803f,#4cc27a);--okbg:light-dark(#e6f5ec,#12301f);--ko:light-dark(#c4241b,#ff6b5e);--kobg:light-dark(#fdecea,#3a1a18);--r:12px;--ease:cubic-bezier(.16,1,.3,1)}
+:root{--c1:#f6f7f8;--c2:#fff;--c3:#15191e;--c4:#56606b;--c5:#dde1e6;--c6:#17803f;--c7:#e6f5ec;--c8:#c4241b;--c9:#fdecea;}
+@media(prefers-color-scheme:dark){:root{--c1:#101418;--c2:#1a2027;--c3:#eef1f4;--c4:#a2acb7;--c5:#2c343d;--c6:#4cc27a;--c7:#12301f;--c8:#ff6b5e;--c9:#3a1a18;}}
+:root{color-scheme:light dark;--bg:var(--c1);--card:var(--c2);--ink:var(--c3);--mute:var(--c4);--line:var(--c5);--sig:#ffc400;--sigink:#15191e;--ok:var(--c6);--okbg:var(--c7);--ko:var(--c8);--kobg:var(--c9);--r:12px;--ease:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
 html{scrollbar-color:var(--line) var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
@@ -143,7 +145,7 @@ footer p+p{margin-top:8px}
  </section>
  <footer>
   <p>Abourare Sahali, entrepreneur individuel, Atelier Calibre. SIRET 132 761 131 00011. 2 rue Paul Painlevé, 01000 Bourg-en-Bresse.</p>
-  <p><a href="../">Application HabiliQuiz</a> (conditions de vente et mentions légales dans l'onglet Infos) · <a href="../confidentialite/">Confidentialité</a></p>
+  <p><a href="../">Application HabiliQuiz</a> (conditions de vente et mentions légales dans l'onglet Infos) · <a href="../retractation/">Renoncer au contrat ici</a> · <a href="../confidentialite/">Confidentialité</a></p>
  </footer>
 </main>
 <script>

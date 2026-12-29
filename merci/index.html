@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ton accès HabiliQuiz</title>
+<meta name="description" content="Récupération du code d'accès après un achat HabiliQuiz.">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffc400">
+<link rel="icon" href="../icons/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../icons/icone-180.png">
+<style>
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fonts/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(../fonts/barlow-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Barlow Condensed";font-weight:800;font-display:swap;src:url(../fonts/barlow-condensed-latin-800-normal.woff2) format("woff2")}
+:root{color-scheme:light dark;--bg:#f6f7f8;--card:#fff;--ink:#15191e;--mute:#56606b;--line:#dde1e6;--champ:#8b95a0;--sig:#ffc400;--sigink:#15191e;--ok:#17803f;--okbg:#e6f5ec;--ko:#c4241b;--r:12px;--ease:cubic-bezier(.16,1,.3,1)}
+@media(prefers-color-scheme:dark){:root{--bg:#101418;--card:#1a2027;--ink:#eef1f4;--mute:#a2acb7;--line:#2c343d;--champ:#6b7683;--ok:#4cc27a;--okbg:#12301f;--ko:#ff6b5e}}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scrollbar-color:var(--line) var(--bg);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);caret-color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
+::selection{background:var(--sig);color:var(--sigink)}
+h1,h2{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.2rem,9vw,2.9rem)}h2{font-size:1.65rem;margin:36px 0 10px}h1:focus,h2:focus{outline:none}
+p{margin:12px 0 0;max-width:66ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}.note{color:var(--mute);font-size:16px}
+:focus-visible{outline:3px solid var(--sig);outline-offset:3px;border-radius:6px}
+.wrap{max-width:640px;margin:0 auto;padding-inline:16px}main{padding-block:28px 56px}
+.haut{background:var(--sig);color:var(--sigink)}.barre{display:flex;align-items:center;gap:12px;min-height:60px}.barre a{display:flex;align-items:center;gap:12px;min-height:44px;font:800 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;text-decoration:none}.haut :focus-visible{outline-color:var(--sigink)}
+.hz{height:10px;background:repeating-linear-gradient(-45deg,var(--sigink) 0 12px,var(--sig) 12px 24px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:10px 22px;border:1.5px solid transparent;border-radius:var(--r);background:var(--sig);color:var(--sigink);font:600 18px/1.2 Barlow,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:transform .18s var(--ease),filter .2s,border-color .2s}
+.btn:hover{filter:brightness(1.05)}.btn:active{transform:scale(.98)}.btn:disabled{opacity:.6;cursor:default}.btn.vide{background:var(--card);color:var(--ink);border-color:var(--champ)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+@media(max-width:480px){.cta .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.code{margin:22px 0 0;max-width:none;background:var(--sigink);color:var(--sig);border-radius:14px;padding:22px 12px;text-align:center;font:800 clamp(2.1rem,11vw,3.4rem)/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.02em;white-space:nowrap;user-select:all;box-shadow:0 0 0 3px var(--sig),0 0 0 5px var(--sigink);animation:pose .5s var(--ease)}
+@keyframes pose{from{transform:scale(.94);filter:blur(4px)}}
+.codes{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:0 20px}
+.codes li{display:flex;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line);font-weight:600;white-space:nowrap;user-select:all}.codes i{font-style:normal;font-weight:400;color:var(--mute);font-size:15px;min-width:1.6em;user-select:none}
+.att{height:10px;margin-top:22px;border-radius:999px;background:repeating-linear-gradient(-45deg,var(--sig) 0 8px,#e0ab00 8px 16px);background-size:22.6px 22.6px;animation:file 1.2s linear infinite}@keyframes file{to{background-position:22.6px 0}}
+</style>
+</head>
+<body>
+<header class="haut"><div class="wrap barre"><a href="../"><svg aria-hidden="true" viewBox="0 0 24 24" width="36" height="36"><path d="M12 2 23 21H1Z" fill="#15191e"/><path d="M13 8l-4 7h3l-1 4 4-7h-3z" fill="#ffc400"/></svg>HabiliQuiz</a></div><div class="hz" aria-hidden="true"></div></header>
+<main class="wrap">
+<div id="v" aria-live="polite">
+ <section data-v="cherche"><h1 tabindex="-1">Ton paiement est en cours de vérification</h1><p>Ton code s'affiche ici dans quelques secondes. Garde cette page ouverte.</p><div class="att" aria-hidden="true"></div></section>
+ <section data-v="pack" hidden><h1 tabindex="-1">Merci, ton pack est ouvert</h1><p>Tout le contenu est débloqué sur cet appareil. Voici ton code d'accès :</p><p class="code" id="code"></p>
+  <div class="cta"><a class="btn" href="../">Commencer à réviser</a><button class="btn vide" type="button" data-copie>Copier le code</button></div>
+  <p><b>Note ce code ou fais une capture d'écran.</b> Il sert à rouvrir ton pack si tu changes de téléphone ou de navigateur. Tu le recevras aussi par e-mail sous 24 h.</p>
+  <p class="note">Tu as installé HabiliQuiz sur un iPhone ? Ouvre l'application depuis ton écran d'accueil et saisis le code une fois dans « Voir le pack complet ».</p></section>
+ <section data-v="pro" hidden><h1 tabindex="-1">Merci, vos 25 codes sont prêts</h1><p>Donnez un code à chaque personne. Elle ouvre <b>habiliquiz.pages.dev</b>, touche « Voir le pack complet », puis saisit son code.</p>
+  <div class="cta"><button class="btn" type="button" data-copie>Copier les 25 codes</button><a class="btn vide" href="../">Ouvrir l'application</a></div>
+  <ol class="codes" id="codes"></ol><p class="note">Vous recevrez aussi ces codes par e-mail sous 24 h.</p></section>
+ <section data-v="attente" hidden><h1 tabindex="-1">Ton paiement n'est pas encore confirmé</h1><p>Certains moyens de paiement prennent quelques minutes. Reviens sur cette page plus tard, ou vérifie maintenant.</p><div class="cta"><button class="btn" type="button" data-relance>Vérifier à nouveau</button></div><p class="note">Ton code te sera de toute façon envoyé par e-mail sous 24 h après la confirmation.</p></section>
+ <section data-v="panne" hidden><h1 tabindex="-1">Ton code arrive par e-mail</h1><p>Je n'ai pas pu l'afficher tout de suite. Si tu as payé, ton achat est bien enregistré chez Stripe et ton code te sera envoyé sous 24 h.</p><div class="cta"><button class="btn" type="button" data-relance>Réessayer</button><a class="btn vide" href="mailto:sahali.prof@gmail.com?subject=Mon%20code%20HabiliQuiz">Écrire à Abourare</a></div></section>
+ <section data-v="annule" hidden><h1 tabindex="-1">Cet achat a été annulé</h1><p>Le code lié à cet achat ne fonctionne plus. Si c'est une erreur, écris à <a href="mailto:sahali.prof@gmail.com">sahali.prof@gmail.com</a>.</p></section>
+ <section data-v="inconnu" hidden><h1 tabindex="-1">Aucun achat trouvé à cette adresse</h1><p>Ouvre cette page depuis le lien affiché après ton paiement. Si tu as payé et que tu n'as rien reçu, écris à <a href="mailto:sahali.prof@gmail.com">sahali.prof@gmail.com</a>.</p><div class="cta"><a class="btn" href="../">Ouvrir HabiliQuiz</a></div></section>
+</div>
+<p id="cop" role="status" class="note"></p>
+<p class="note" style="margin-top:36px">Changé d'avis ? Vous avez 14 jours : <a href="../retractation/">renoncer au contrat ici</a>.</p>
+</main>
+<script>
+(function(){
+var s=new URLSearchParams(location.search).get("session_id")||"",codes=[],essais=0;
+function voir(v){document.querySelectorAll("[data-v]").forEach(function(x){x.hidden=x.dataset.v!==v});if(v!=="cherche"){var h=document.querySelector('[data-v="'+v+'"] h1');h.focus({preventScroll:true})}}
+/* Ouvre le pack sur cet appareil sans toucher à la progression déjà enregistrée. */
+function ouvrir(c){try{var k="habiliquiz_v1",o={};try{o=JSON.parse(localStorage.getItem(k))||{}}catch(e){}if(typeof o!=="object"||Array.isArray(o))o={};if(!o.pro||!o.code){o.pro=true;o.code=c;localStorage.setItem(k,JSON.stringify(o))}}catch(e){}}
+function demander(){
+ if(!/^cs_(live|test)_[A-Za-z0-9]+$/.test(s)){voir("inconnu");return}
+ voir("cherche");essais++;
+ fetch("../api/acces",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session:s})}).then(function(r){return r.json()}).then(function(d){
+  if(d.etat==="ok"){codes=d.codes;
+   if(d.offre==="pro"){var l=document.getElementById("codes");l.textContent="";codes.forEach(function(c,i){var li=document.createElement("li"),n=document.createElement("i");n.textContent=i+1;li.append(n,c);l.append(li)});document.title="Vos codes HabiliQuiz"}
+   else{document.getElementById("code").textContent=codes[0];ouvrir(codes[0])}
+   voir(d.offre==="pro"?"pro":"pack")}
+  else if(d.etat==="attente"&&essais<4)setTimeout(demander,2500);
+  else voir({attente:"attente",annule:"annule",inconnu:"inconnu"}[d.etat]||"panne")
+ }).catch(function(){voir("panne")});
+}
+document.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+ if("relance" in b.dataset){essais=3;demander()}
+ if("copie" in b.dataset){var m=document.getElementById("cop"),ok=function(){m.textContent=codes.length>1?"Les 25 codes sont copiés.":"Code copié."},non=function(){m.textContent="La copie n'a pas marché. Appuie longuement sur le code pour le copier."};
+  if(navigator.clipboard)navigator.clipboard.writeText(codes.join("\n")).then(ok,non);else non()}});
+demander();
+})();
+</script>
+</body>
+</html>
